@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script>
+    (function() {
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+      
+       document.addEventListener('keydown', function(e) {
+            const key = e.key.toLowerCase();
+            if ((e.ctrlKey && (key === 'u' || key === 's' || key === 'c' || key === 'i' || key === 'j')) ||
+                (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+                e.key === 'F12') {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        let devtoolsTriggered = false;
+        setInterval(function() {
+            if (devtoolsTriggered) return;
+            const before = new Date();
+            debugger; 
+            const after = new Date();
+            if (after - before > 100) { 
+                devtoolsTriggered = true;
+                document.body.innerHTML = '<div style="text-align:center; padding:50px; font-family:sans-serif;"><h1 style="color:#042C53;">⚠️ Acceso no autorizado</h1><p>El uso de herramientas de desarrollo no está permitido en este recurso institucional.</p><p style="font-size:14px; margin-top:30px;">🔒 COBAED · Dirección Académica</p></div>';
+            }
+        }, 2000);
+        
+        const style = document.createElement('style');
+        style.textContent = `body { user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; }`;
+        document.head.appendChild(style);
+    })();
+    </script>
+
+
+
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reorganización Curricular · Colegio de Bachilleres · Modelo Educativo 2025</title>
+<style>
+  :root{
+    --wine:#6D2E46;
+    --wine-2:#8C3A5A;
+    --gold:#C9A227;
+    --cream:#F7F2E7;
+    --ink:#1F1B24;
+    --ink-soft:#4a4550;
+    --line:#e6ddc9;
+    --ok:#2f7d5b;
+    --no:#b5342e;
+    --bg:#fbf8f1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.5}
+  h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif;color:var(--wine);margin:0 0 .5em}
+  a{color:var(--wine-2)}
+  /* Layout */
+  .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+  aside{background:linear-gradient(180deg,var(--wine),var(--wine-2));color:#fff;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  aside h1{color:#fff;font-size:1.15rem;line-height:1.2;margin-bottom:4px}
+  aside .sub{color:#f3e4c8;font-size:.8rem;opacity:.9;margin-bottom:20px}
+  nav a{display:block;color:#f7ecd6;text-decoration:none;padding:9px 12px;border-radius:8px;font-size:.92rem;margin-bottom:2px;border-left:3px solid transparent}
+  nav a:hover{background:rgba(255,255,255,.08)}
+  nav a.active{background:rgba(255,255,255,.14);border-left-color:var(--gold);color:#fff;font-weight:600}
+  main{padding:40px 48px 80px;max-width:1200px}
+  section{display:none;animation:fade .35s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .badge{display:inline-block;background:var(--gold);color:#1f1b24;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+  h2{font-size:2rem;border-bottom:3px solid var(--gold);padding-bottom:10px;margin-bottom:20px}
+  h3{font-size:1.25rem;color:var(--wine-2);margin-top:24px}
+  p{margin:.4em 0}
+  .lead{font-size:1.08rem;color:var(--ink-soft);max-width:800px}
+  /* Cards */
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 6px rgba(109,46,70,.05);transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(109,46,70,.12)}
+  .card .num{font-family:Georgia,serif;font-size:2.4rem;color:var(--gold);font-weight:700;line-height:1}
+  .card h4{margin:8px 0 6px;color:var(--wine)}
+  /* Tables */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;margin:14px 0;font-size:.94rem}
+  th{background:var(--wine);color:#fff;text-align:left;padding:12px;font-weight:600}
+  td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fbf6ea}
+  .yes-no th:first-child{background:var(--ok)}
+  .yes-no th:last-child{background:var(--no)}
+  /* Tabs */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 14px;border-bottom:2px solid var(--line)}
+  .tab-btn{background:none;border:none;padding:10px 18px;font-size:.95rem;color:var(--ink-soft);cursor:pointer;border-bottom:3px solid transparent;font-weight:600}
+  .tab-btn.active{color:var(--wine);border-bottom-color:var(--gold)}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  /* Accordion */
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+  details[open]{border-color:var(--gold);box-shadow:0 4px 14px rgba(201,162,39,.15)}
+  summary{cursor:pointer;font-weight:600;color:var(--wine);font-size:1.02rem;list-style:none;display:flex;align-items:center;gap:12px}
+  summary::before{content:"▸";color:var(--gold);transition:transform .2s;display:inline-block}
+  details[open] summary::before{transform:rotate(90deg)}
+  /* Criterios ring */
+  .ring{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .criterio{background:#fff;border-left:5px solid var(--gold);border-radius:10px;padding:16px;cursor:pointer;transition:.2s}
+  .criterio:hover{background:var(--cream);transform:translateX(3px)}
+  .criterio .n{color:var(--wine);font-family:Georgia,serif;font-size:1.8rem;font-weight:700}
+  .criterio h4{margin:2px 0 6px;font-size:.98rem}
+  .criterio p{font-size:.86rem;color:var(--ink-soft);margin:0}
+  /* Componentes color */
+  .comp{border-top:6px solid var(--wine)}
+  .comp.fundamental{border-color:#6D2E46}
+  .comp.ampliado{border-color:#C9A227}
+  .comp.optativo{border-color:#2f7d5b}
+  .comp.laboral{border-color:#1c6091}
+  .comp.electivo{border-color:#8b4a9e}
+  /* Escala */
+  .escala{display:grid;gap:8px}
+  .nivel{display:grid;grid-template-columns:80px 140px 1fr;gap:14px;background:#fff;border-radius:10px;padding:14px 16px;border-left:6px solid var(--wine)}
+  .nivel.n5{border-color:#2f7d5b}
+  .nivel.n4{border-color:#7ab04a}
+  .nivel.n3{border-color:#C9A227}
+  .nivel.n2{border-color:#e0842a}
+  .nivel.n1{border-color:#b5342e}
+  .nivel .score{font-family:Georgia,serif;font-size:2rem;font-weight:700;color:var(--wine)}
+  .nivel .name{font-weight:700;color:var(--wine-2);text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;align-self:center}
+  .nivel .desc{font-size:.9rem;color:var(--ink-soft)}
+  /* KPI comparativa */
+  .kpi{background:#fff;border-radius:12px;padding:16px;border:1px solid var(--line);text-align:center}
+  .kpi .before{color:#888;text-decoration:line-through;font-size:.9rem}
+  .kpi .after{color:var(--wine);font-family:Georgia,serif;font-size:2rem;font-weight:700}
+  .kpi .delta{font-size:.85rem;font-weight:700;padding:2px 8px;border-radius:99px;display:inline-block;margin-top:4px}
+  .kpi .delta.down{background:#fde3e0;color:#b5342e}
+  .kpi .delta.up{background:#e2f2e9;color:#2f7d5b}
+  .kpi .delta.eq{background:#eee;color:#666}
+  .kpi .label{color:var(--ink-soft);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--wine) 0%,var(--wine-2) 60%,#a24565 100%);color:#fff;padding:44px 40px;border-radius:18px;margin-bottom:28px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;background:radial-gradient(circle,var(--gold) 0%,transparent 70%);opacity:.35}
+  .hero h2{color:#fff;border:none;font-size:2.4rem;margin-bottom:8px;padding:0}
+  .hero p{max-width:640px;font-size:1.05rem;opacity:.95}
+  .hero .kicker{color:var(--gold);font-weight:700;letter-spacing:.15em;font-size:.8rem;text-transform:uppercase}
+  /* Timeline */
+  .timeline{position:relative;padding-left:32px;margin:20px 0}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--gold);border-radius:3px}
+  .tl-item{position:relative;margin-bottom:18px;background:#fff;border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
+  .tl-item::before{content:"";position:absolute;left:-30px;top:18px;width:14px;height:14px;background:var(--wine);border-radius:50%;border:3px solid var(--gold)}
+  .tl-item h4{margin:0 0 4px}
+  /* Chip */
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+  .chip{background:var(--cream);border:1px solid var(--line);color:var(--wine);padding:4px 10px;border-radius:99px;font-size:.82rem;font-weight:600}
+  .callout{background:#fff8e0;border-left:5px solid var(--gold);padding:14px 18px;border-radius:8px;margin:16px 0}
+  .callout strong{color:var(--wine)}
+  .footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.85rem;text-align:center}
+  button.toggle-nav{display:none}
+  @media (max-width:820px){
+    .app{grid-template-columns:1fr}
+    aside{position:relative;height:auto}
+    main{padding:24px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>Reorganización Curricular</h1>
+    <div class="sub">Colegio de Bachilleres · Modelo Educativo 2025 · SEMS</div>
+    <nav id="nav">
+      <a href="#inicio" class="active">🏠 Inicio</a>
+      <a href="#criterios">① 8 Criterios</a>
+      <a href="#flexibilidad">② Flexibilidad</a>
+      <a href="#componentes">③ 5 Componentes</a>
+      <a href="#malla">④ Malla Curricular</a>
+      <a href="#ajustes">⑤ Ajustes Fundamental</a>
+      <a href="#electivo">⑥ Electivo Integral</a>
+      <a href="#certificacion">⑦ Doble Certificación</a>
+      <a href="#minimos">⑧ Criterios Mínimos</a>
+      <a href="#evaluacion">⑨ Evaluación</a>
+      <a href="#escala">⑩ Escala de Desempeño</a>
+      <a href="#calendario">⑪ Calendario 2026-2027</a>
+      <a href="#implementacion">⑫ Implementación</a>
+    </nav>
+  </aside>
+  <main>
+
+    <!-- INICIO -->
+    <section id="inicio" class="active">
+      <div class="hero">
+        <div class="kicker">2026 · Año de Margarita Maza</div>
+        <h2>Reorganización Curricular del Colegio de Bachilleres</h2>
+        <p>Alineación al Marco Curricular Común de la Educación Media Superior (MCCEMS) y al <strong>Modelo Educativo 2025</strong> del Sistema Nacional de Bachillerato de la Nueva Escuela Mexicana.</p>
+      </div>
+      <p class="lead">Este material interactivo integra la información de la <strong>Reorganización Curricular del COLBACH (Modelo Educativo 2025)</strong> y del <strong>Sistema Nacional de Bachillerato de la Nueva Escuela Mexicana (SEMS-COSAC)</strong>. Úsalo para explicar y socializar la reforma con directivos, docentes y comunidad estudiantil.</p>
+
+      <div class="grid g3" style="margin-top:24px">
+        <div class="card"><div class="num">8</div><h4>Criterios rectores</h4><p>Fundamentos de la nueva organización curricular nacional.</p></div>
+        <div class="card"><div class="num">5</div><h4>Componentes formativos</h4><p>Fundamental, Ampliado, Optativo Obligatorio, Laboral y Electivo Integral.</p></div>
+        <div class="card"><div class="num">50</div><h4>Asignaturas</h4><p>Ecosistema curricular total en el Modelo Educativo 2025.</p></div>
+        <div class="card"><div class="num">316</div><h4>Créditos</h4><p>Suma total de créditos del plan.</p></div>
+        <div class="card"><div class="num">2,528</div><h4>Horas totales</h4><p>Carga horaria del ecosistema curricular.</p></div>
+        <div class="card"><div class="num">2026-B</div><h4>Inicio gradual</h4><p>Convivencia temporal con el Plan de Estudios 2023.</p></div>
+      </div>
+
+      <div class="callout" style="margin-top:24px">
+        <strong>Posicionamiento institucional:</strong> El Colegio de Bachilleres acompaña la reorganización curricular impulsada por la SEMS, privilegiando la <em>flexibilidad curricular, la movilidad y la portabilidad de estudios</em>.
+      </div>
+
+      <h3>Referentes normativos</h3>
+      <ul>
+        <li>Acuerdo 21/08/25 – Transitorio Cuarto del Acuerdo.</li>
+        <li>Nueva Escuela Mexicana / MCCEMS / Modelo Educativo 2025.</li>
+      </ul>
+    </section>
+
+    <!-- CRITERIOS -->
+    <section id="criterios">
+      <span class="badge">Sección 1</span>
+      <h2>Ocho criterios de la nueva organización curricular</h2>
+      <p class="lead">Fundamentos para un Bachillerato Nacional flexible, pertinente y de calidad. <em>Ocho criterios, un mismo propósito: una educación que reconoce, acompaña y transforma.</em></p>
+      <div class="ring" id="criteriosRing"></div>
+      <div class="callout"><strong>¿Por qué esta reforma?</strong> Para garantizar trayectorias educativas más flexibles, inclusivas y pertinentes que fortalezcan el aprendizaje, la equidad y el derecho a la educación.</div>
+    </section>
+
+    <!-- FLEXIBILIDAD -->
+    <section id="flexibilidad">
+      <span class="badge">Sección 2</span>
+      <h2>Flexibilidad Curricular: qué sí y qué no</h2>
+      <p class="lead">La flexibilidad fortalece las trayectorias de las y los estudiantes, <strong>sin perder la calidad ni la identidad del Bachillerato Nacional</strong>.</p>
+      <table class="yes-no">
+        <tr><th>✅ SÍ SIGNIFICA</th><th>❌ NO SIGNIFICA</th></tr>
+        <tr><td>Trayectorias diferenciadas.</td><td>Reducir calidad.</td></tr>
+        <tr><td>Portabilidad de aprendizajes.</td><td>Eliminar asignaturas.</td></tr>
+        <tr><td>Movilidad entre instituciones.</td><td>Desaparecer componentes.</td></tr>
+        <tr><td>Retorno educativo.</td><td>Romper la estructura nacional.</td></tr>
+      </table>
+
+      <h3>¿Qué implica y qué no implica la flexibilización curricular?</h3>
+      <table class="yes-no">
+        <tr><th>IMPLICA</th><th>NO IMPLICA</th></tr>
+        <tr><td>Incorporar <strong>opciones formativas diversificadas</strong> (optativas, trayectorias diferenciadas) sin perder la base común.</td><td>Eliminar la <strong>estructura común</strong> del Bachillerato Nacional ni los componentes del MCCEMS.</td></tr>
+        <tr><td>Promover <strong>trayectorias más personalizadas</strong>, según intereses y ritmos.</td><td>Reducir o debilitar <strong>contenidos esenciales</strong> ni el perfil de egreso.</td></tr>
+        <tr><td>Facilitar <strong>movilidad, continuidad, permanencia, retorno y egreso</strong>.</td><td>Generar discrecionalidad o falta de referentes académicos.</td></tr>
+        <tr><td>Adecuar la implementación a <strong>distintos contextos</strong> reales de operación.</td><td>Desarticular los componentes curriculares o perder coherencia formativa.</td></tr>
+        <tr><td>Optimizar recursos académicos, humanos y de infraestructura.</td><td>Sustituir la planeación por decisiones improvisadas.</td></tr>
+      </table>
+
+      <h3>¿Qué flexibilizamos?</h3>
+      <ul>
+        <li>Componentes con créditos mínimos y máximos para la <strong>doble certificación</strong>.</li>
+        <li>Revisión integral y actualización del <strong>componente laboral</strong> con reconocimiento de IES.</li>
+        <li>Criterios de flexibilización del <strong>fundamental extendido</strong>, ahora con optativas y electivo.</li>
+        <li>Criterios mínimos del <strong>componente ampliado</strong>, transversal, con al menos 1 hora sin máximos.</li>
+      </ul>
+    </section>
+
+    <!-- COMPONENTES -->
+    <section id="componentes">
+      <span class="badge">Sección 3</span>
+      <h2>Cinco componentes formativos</h2>
+      <p class="lead">Estructura del Modelo Educativo 2025. Selecciona un componente para conocer su detalle.</p>
+      <div class="tabs" id="compTabs">
+        <button class="tab-btn active" data-tab="fund">Fundamental</button>
+        <button class="tab-btn" data-tab="amp">Ampliado</button>
+        <button class="tab-btn" data-tab="opt">Optativo Obligatorio</button>
+        <button class="tab-btn" data-tab="lab">Laboral</button>
+        <button class="tab-btn" data-tab="ele">Electivo Integral</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="fund">
+        <div class="card comp fundamental">
+          <h3>Componente Fundamental</h3>
+          <div class="chips"><span class="chip">Obligatorio</span><span class="chip">Créditos + calificación numérica</span><span class="chip">31 asignaturas MCCEMS</span></div>
+          <p>Constituye la <strong>formación común</strong> y contribuye al desarrollo del perfil de egreso del estudiantado.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="amp">
+        <div class="card comp ampliado">
+          <h3>Componente Ampliado</h3>
+          <div class="chips"><span class="chip">Obligatorio</span><span class="chip">6 asignaturas</span><span class="chip">Acreditada / No Acreditada</span></div>
+          <p>Incluye <strong>Orientación Vocacional</strong>. Favorece el bienestar integral, el proyecto de vida y las capacidades socioemocionales.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="opt">
+        <div class="card comp optativo">
+          <h3>Optativo Obligatorio <em style="font-weight:400;color:var(--ink-soft)">(fundamental extendido)</em></h3>
+          <div class="chips"><span class="chip">Obligatorio</span><span class="chip">Créditos + calificación numérica</span><span class="chip">9 asignaturas</span></div>
+          <p>Fortalece la continuidad y la preparación para la educación superior. Incluye asignaturas específicas asociadas al dominio profesional. Aunque derivan de espacios optativos, forman parte de la <strong>trayectoria obligatoria</strong>.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="lab">
+        <div class="card comp laboral">
+          <h3>Componente Laboral</h3>
+          <div class="chips"><span class="chip">Obligatorio</span><span class="chip">4 asignaturas</span><span class="chip">Trayectorias Ocupacionales Básicas (TOB)</span></div>
+          <p>Organizado mediante <strong>TOB</strong>, con continuidad y secuencia formativa. Desarrolla competencias laborales básicas y capacidades para la empleabilidad. Al cursar toda la TOB se obtiene <strong>Certificado de Formación Profesional</strong>.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="ele">
+        <div class="card comp electivo">
+          <h3>Componente Electivo Integral <em style="font-weight:400;color:var(--ink-soft)">(nuevo)</em></h3>
+          <div class="chips"><span class="chip">Multigrado</span><span class="chip">7 asignaturas</span><span class="chip">Niveles de desempeño</span></div>
+          <p>Créditos y calificación <strong>institucional</strong> (no cuentan para el certificado de estudios). Espacio de enriquecimiento formativo y profundización académica, con contenidos que fortalecen el ingreso y permanencia en educación superior.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MALLA -->
+    <section id="malla">
+      <span class="badge">Sección 4</span>
+      <h2>Malla Curricular · Modelo Educativo 2025</h2>
+      <div class="grid g3">
+        <div class="card"><div class="num">158</div><div class="label">Horas Semana (HS)</div></div>
+        <div class="card"><div class="num">2,528</div><div class="label">Horas Totales (HT)</div></div>
+        <div class="card"><div class="num">316</div><div class="label">Créditos</div></div>
+      </div>
+      <p style="margin-top:14px"><strong>Total de asignaturas del ecosistema curricular: 50</strong> · Componente Electivo Integral: 7 asignaturas / 17 HS / 272 HT / 34 créditos.</p>
+
+      <h3>Número de asignaturas por componente y semestre</h3>
+      <table>
+        <tr><th>Componente</th><th>1° B</th><th>2° A</th><th>3° B</th><th>4° A</th><th>5° B</th><th>6° A</th></tr>
+        <tr><td>Fundamental</td><td>7</td><td>6</td><td>6</td><td>4</td><td>4</td><td>4</td></tr>
+        <tr><td>Formación socioemocional</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>Formación optativa obligatoria</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td></tr>
+        <tr><td>Formación laboral</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>Electivo Integral</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr style="font-weight:700;background:var(--cream)"><td>Total de asignaturas</td><td>10</td><td>10</td><td>10</td><td>9</td><td>9</td><td>9</td></tr>
+      </table>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="ajustes">
+      <span class="badge">Sección 5</span>
+      <h2>Ajustes en el Componente Fundamental</h2>
+      <p class="lead">Reubicación de asignaturas del MCCEMS según la nueva organización curricular.</p>
+      <table>
+        <tr><th>Asignatura</th><th>Anterior</th><th>Con ajuste</th><th>Horas</th><th>Créditos</th></tr>
+        <tr><td>Cultura digital II</td><td>2°</td><td>2°</td><td>2h → 3h (suma 1h de Cultura digital III)</td><td>6</td></tr>
+        <tr><td>Ciencias sociales III</td><td>4°</td><td>3°</td><td>2h → 2h</td><td>4</td></tr>
+        <tr><td>Pensamiento Filosófico y Humanidades II — Reflexiones sobre el Conocer</td><td>2°</td><td>3°</td><td>4h → 4h</td><td>8</td></tr>
+        <tr><td>Pensamiento Filosófico y Humanidades III — Reflexiones sobre el Hacer</td><td>3°</td><td>6°</td><td>5h → 4h</td><td>8</td></tr>
+      </table>
+    </section>
+
+    <!-- ELECTIVO -->
+    <section id="electivo">
+      <span class="badge">Sección 6</span>
+      <h2>Asignaturas del Componente Electivo Integral</h2>
+      <p class="lead">Espacio multigrado y optativo, con seguimiento por niveles de desempeño.</p>
+      <div class="grid g2">
+        <div>
+          <h3>Semestre A (2°, 4° y 6°)</h3>
+          <table>
+            <tr><th>Asignatura</th><th>Horas</th><th>Créditos</th></tr>
+            <tr><td>Actividades Artísticas y Culturales II</td><td>2</td><td>4</td></tr>
+            <tr><td>Lengua y Literatura</td><td>3</td><td>6</td></tr>
+            <tr><td>Temas Selectos de Ciencias Experimentales</td><td>3</td><td>6</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Semestre B (1°, 3° y 5°)</h3>
+          <table>
+            <tr><th>Asignatura</th><th>Horas</th><th>Créditos</th></tr>
+            <tr><td>Actividades Físicas y Deportivas I</td><td>2</td><td>4</td></tr>
+            <tr><td>Lengua y Literatura</td><td>2</td><td>4</td></tr>
+            <tr><td>Investigación Social</td><td>2</td><td>4</td></tr>
+            <tr><td>TAPT I</td><td>3</td><td>6</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICACIÓN -->
+    <section id="certificacion">
+      <span class="badge">Sección 7</span>
+      <h2>Doble Certificación y Movilidad Estudiantil</h2>
+      <div class="grid g2">
+        <div class="card"><h4>🎓 Certificado de Terminación</h4><p>Certificado de Terminación de Estudios del <strong>Bachillerato Nacional</strong>.</p></div>
+        <div class="card"><h4>💼 Certificado de Formación Profesional</h4><p>Al concluir la <strong>Trayectoria Ocupacional Básica (TOB)</strong>, avalado por Instituciones de Educación Superior.</p></div>
+      </div>
+      <h3>Movilidad académica</h3>
+      <p>Se reconocerán las <strong>31 asignaturas del Componente Fundamental</strong> y <strong>6 del Ampliado</strong>, facilitando el tránsito entre instituciones educativas del Sistema Nacional de Bachillerato.</p>
+    </section>
+
+    <!-- MÍNIMOS -->
+    <section id="minimos">
+      <span class="badge">Sección 8 · SEMS-COSAC</span>
+      <h2>Criterios mínimos del Bachillerato Nacional</h2>
+      <p class="lead">Comparativo Ciclo 2025-2026 vs propuesta de mínimos Ciclo 2026-2027. Los mínimos <strong>no comprometen</strong> la estructura ocupacional; los máximos ya están aprobados.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-mtab="asig">Asignaturas</button>
+        <button class="tab-btn" data-mtab="horas">Horas</button>
+      </div>
+
+      <div class="tab-panel active" data-mpanel="asig">
+        <h3>General</h3>
+        <div class="grid g4">
+          <div class="kpi"><div class="before">33</div><div class="after">31</div><div class="delta down">−2</div><div class="label">Fundamental</div></div>
+          <div class="kpi"><div class="before">6</div><div class="after">6</div><div class="delta eq">0</div><div class="label">Ampliado</div></div>
+          <div class="kpi"><div class="before">6</div><div class="after">6</div><div class="delta eq">0</div><div class="label">Fund. extendido (optativa)</div></div>
+          <div class="kpi"><div class="before">3</div><div class="after">0</div><div class="delta down">−3</div><div class="label">Fund. extendido (obligatoria)</div></div>
+          <div class="kpi"><div class="before">8</div><div class="after">4</div><div class="delta down">−4</div><div class="label">Laboral</div></div>
+          <div class="kpi" style="background:var(--wine);color:#fff;border:0"><div style="opacity:.6;text-decoration:line-through">56</div><div style="font-family:Georgia,serif;font-size:2rem;font-weight:700;color:var(--gold)">47</div><div style="background:#fff;color:var(--wine);font-weight:700;padding:2px 8px;border-radius:99px;display:inline-block;margin-top:4px;font-size:.85rem">−9</div><div style="color:#f7ecd6;font-size:.82rem;text-transform:uppercase;margin-top:6px">Totales</div></div>
+        </div>
+        <h3>Tecnológico</h3>
+        <div class="grid g4">
+          <div class="kpi"><div class="before">27</div><div class="after">31</div><div class="delta up">+4</div><div class="label">Fundamental</div></div>
+          <div class="kpi"><div class="before">0</div><div class="after">6</div><div class="delta up">+6</div><div class="label">Ampliado</div></div>
+          <div class="kpi"><div class="before">2</div><div class="after">2</div><div class="delta eq">0</div><div class="label">Fund. extendido (optativa)</div></div>
+          <div class="kpi"><div class="before">4</div><div class="after">0</div><div class="delta down">−4</div><div class="label">Fund. extendido (obligatoria)</div></div>
+          <div class="kpi"><div class="before">5</div><div class="after">5</div><div class="delta eq">0</div><div class="label">Laboral</div></div>
+          <div class="kpi" style="background:var(--wine);color:#fff;border:0"><div style="opacity:.6;text-decoration:line-through">38</div><div style="font-family:Georgia,serif;font-size:2rem;font-weight:700;color:var(--gold)">44</div><div style="background:#fff;color:var(--wine);font-weight:700;padding:2px 8px;border-radius:99px;display:inline-block;margin-top:4px;font-size:.85rem">+6</div><div style="color:#f7ecd6;font-size:.82rem;text-transform:uppercase;margin-top:6px">Totales</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-mpanel="horas">
+        <h3>General (horas)</h3>
+        <div class="grid g4">
+          <div class="kpi"><div class="before">1,760</div><div class="after">1,680</div><div class="delta down">−80</div><div class="label">Fundamental</div></div>
+          <div class="kpi"><div class="before">336</div><div class="after">192</div><div class="delta down">−144</div><div class="label">Ampliado</div></div>
+          <div class="kpi"><div class="before">288</div><div class="after">288</div><div class="delta eq">0</div><div class="label">Fund. extendido (opt.)</div></div>
+          <div class="kpi"><div class="before">160</div><div class="after">0</div><div class="delta down">−160</div><div class="label">Fund. extendido (oblig.)</div></div>
+          <div class="kpi"><div class="before">448</div><div class="after">448</div><div class="delta eq">0</div><div class="label">Laboral</div></div>
+          <div class="kpi" style="background:var(--wine);color:#fff;border:0"><div style="opacity:.6;text-decoration:line-through">2,992</div><div style="font-family:Georgia,serif;font-size:2rem;font-weight:700;color:var(--gold)">2,608</div><div style="background:#fff;color:var(--wine);font-weight:700;padding:2px 8px;border-radius:99px;display:inline-block;margin-top:4px;font-size:.85rem">−384</div><div style="color:#f7ecd6;font-size:.82rem;text-transform:uppercase;margin-top:6px">Totales</div></div>
+        </div>
+        <h3>Tecnológico (horas)</h3>
+        <div class="grid g4">
+          <div class="kpi"><div class="before">1,440</div><div class="after">1,680</div><div class="delta up">+240</div><div class="label">Fundamental</div></div>
+          <div class="kpi"><div class="before">0</div><div class="after">96</div><div class="delta up">+96</div><div class="label">Ampliado</div></div>
+          <div class="kpi"><div class="before">96</div><div class="after">96</div><div class="delta eq">0</div><div class="label">Fund. extendido (opt.)</div></div>
+          <div class="kpi"><div class="before">304</div><div class="after">0</div><div class="delta down">−304</div><div class="label">Fund. extendido (oblig.)</div></div>
+          <div class="kpi"><div class="before">1,200</div><div class="after">896</div><div class="delta down">−304</div><div class="label">Laboral</div></div>
+          <div class="kpi" style="background:var(--wine);color:#fff;border:0"><div style="opacity:.6;text-decoration:line-through">3,040</div><div style="font-family:Georgia,serif;font-size:2rem;font-weight:700;color:var(--gold)">2,768</div><div style="background:#fff;color:var(--wine);font-weight:700;padding:2px 8px;border-radius:99px;display:inline-block;margin-top:4px;font-size:.85rem">−272</div><div style="color:#f7ecd6;font-size:.82rem;text-transform:uppercase;margin-top:6px">Totales</div></div>
+        </div>
+      </div>
+
+      <div class="callout"><strong>Beneficios:</strong> mayor flexibilidad en distribución de horas docentes y uso de espacios físicos para <em>ampliar cobertura</em>, <em>fortalecer tutoría y acompañamiento</em> y <em>atender la permanencia y el retorno escolar</em>.</div>
+    </section>
+
+    <!-- EVALUACIÓN -->
+    <section id="evaluacion">
+      <span class="badge">Sección 9</span>
+      <h2>Criterios de Evaluación</h2>
+      <p class="lead">La evaluación se alinea al enfoque de enseñanza del Modelo Educativo 2025 del MCCEMS y se centra en el acompañamiento pedagógico.</p>
+      <div class="grid g2">
+        <div class="card"><h4>📐 Alineación</h4><p>Al enfoque de enseñanza del Modelo Educativo 2025 del MCCEMS.</p></div>
+        <div class="card"><h4>🤝 Formativa</h4><p>Proceso de acompañamiento continuo de las trayectorias estudiantiles.</p></div>
+        <div class="card"><h4>💬 Retroalimentación</h4><p>De calidad y con acompañamiento pedagógico como fundamento.</p></div>
+        <div class="card"><h4>🔁 Mejora continua</h4><p>Fortalece la reflexión, la innovación y la mejora continua.</p></div>
+        <div class="card"><h4>🧭 Nivel de Acompañamiento</h4><p>Orienta acciones de seguimiento y mejora.</p></div>
+        <div class="card"><h4>🔢 Equivalencia numérica</h4><p>Se mantiene <strong>solo para fines administrativos y de certificación</strong>.</p></div>
+      </div>
+    </section>
+
+    <!-- ESCALA -->
+    <section id="escala">
+      <span class="badge">Sección 10</span>
+      <h2>Escala de Evaluación · Niveles de Desempeño</h2>
+      <p class="lead">Sustituye las categorías calificativas por cinco niveles expresados con <strong>verbos de acción</strong>, para fortalecer una evaluación formativa, inclusiva y centrada en el proceso.</p>
+      <div class="escala">
+        <div class="nivel n5"><div class="score">9-10</div><div class="name">Consolida</div><div class="desc"><strong>Consolida</strong> los saberes y capacidades, los demuestra y aplica. Requiere acompañamiento para <em>transmitirlos</em> a otras personas.</div></div>
+        <div class="nivel n4"><div class="score">8</div><div class="name">Integra</div><div class="desc"><strong>Integra</strong> saberes y capacidades para justificar y argumentar aprendizajes. Requiere acompañamiento para <em>movilizar saberes críticamente</em>.</div></div>
+        <div class="nivel n3"><div class="score">7</div><div class="name">Resuelve</div><div class="desc"><strong>Aplica</strong> los saberes para resolver problemas en contextos conocidos. Requiere acompañamiento para <em>integrar en situaciones reales</em>.</div></div>
+        <div class="nivel n2"><div class="score">6</div><div class="name">Desarrolla</div><div class="desc"><strong>Desarrolla</strong> algunos saberes mediante la práctica. Requiere acompañamiento para <em>resolver e integrar</em> aprendizajes adquiridos.</div></div>
+        <div class="nivel n1"><div class="score">5</div><div class="name">Inicia</div><div class="desc"><strong>Inicia</strong> el proceso de adquisición de saberes y capacidades. Requiere acompañamiento para <em>desarrollar los fundamentales</em>.</div></div>
+      </div>
+    </section>
+
+    <!-- CALENDARIO -->
+    <section id="calendario">
+      <span class="badge">Sección 11</span>
+      <h2>Calendario Escolar 2026-2027</h2>
+      <p class="lead">Vigente para escuelas públicas y particulares con RVOE incorporadas al Sistema Educativo Nacional. Educación Media Superior.</p>
+      <div class="grid g3">
+        <div class="card"><h4>🟢 Inicio ciclo</h4><p>Agosto 2026</p></div>
+        <div class="card"><h4>🔴 Fin ciclo</h4><p>Julio 2027</p></div>
+        <div class="card"><h4>📚 Semestres</h4><p>26-27/1 y 26-27/2</p></div>
+      </div>
+      <h3>Actividades clave del ciclo</h3>
+      <div class="grid g2">
+        <ul>
+          <li>Inicio y término de semestre</li>
+          <li>Jornadas de Diálogo Académico</li>
+          <li>Valoración de la implementación del MCCEMS</li>
+          <li>Planeación del ciclo escolar 26-27/1 y 26-27/2</li>
+          <li>Evaluación al término de cada semestre</li>
+        </ul>
+        <ul>
+          <li>Campaña <em>"Te extrañamos en el salón"</em></li>
+          <li>Formación docente al inicio de cada semestre</li>
+          <li>Diagnóstico de los aprendizajes</li>
+          <li>Periodo de recuperación, regularización y extraordinario</li>
+          <li>Vacaciones y suspensión de labores docentes</li>
+        </ul>
+      </div>
+      <div class="callout"><em>Las fechas y actividades del calendario oficial están sujetas a modificaciones conforme a las disposiciones institucionales vigentes.</em></div>
+    </section>
+
+    <!-- IMPLEMENTACIÓN -->
+    <section id="implementacion">
+      <span class="badge">Sección 12</span>
+      <h2>Implementación gradual del Modelo Educativo 2025</h2>
+      <p class="lead">A partir del semestre <strong>2026-B</strong>, con convivencia temporal de estructuras curriculares.</p>
+      <div class="timeline">
+        <div class="tl-item"><h4>Semestre 2026-A</h4><p>5 componentes de formación diferenciados. Trayectorias Ocupacionales Básicas (TOB) obligatorias con créditos, certificado avalado por IES.</p></div>
+        <div class="tl-item"><h4>Semestre 2026-B · Arranca Modelo Educativo 2025</h4><p>Se mantiene componente Fundamental y Ampliado. Se ajusta/integra Fundamental optativo obligatorio, Laboral y <strong>nuevo Componente Electivo Integral</strong> (multigrado y optativo). TOB continúa con certificado avalado por IES.</p></div>
+        <div class="tl-item"><h4>1° semestre</h4><p>Modelo Educativo 2025.</p></div>
+        <div class="tl-item"><h4>3° semestre</h4><p>Modelo Educativo 2025.</p></div>
+        <div class="tl-item"><h4>5° semestre</h4><p>Continúa con el <strong>Plan de Estudios 2023</strong> hasta su conclusión.</p></div>
+      </div>
+      <div class="callout"><strong>Integración del Componente Electivo Integral</strong> aplica para primer y tercer semestre.</div>
+
+      <div class="footer">
+        Material interactivo elaborado con base en los documentos oficiales: <em>Reorganización Curricular del Colegio de Bachilleres – Modelo Educativo 2025</em> y <em>Sistema Nacional de Bachillerato de la Nueva Escuela Mexicana – SEMS-COSAC</em>. · 2026, Año de Margarita Maza.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Criterios data
+  const criterios = [
+    ["Articulación curricular","Integra y vincula los componentes del currículo para formar trayectorias coherentes y significativas."],
+    ["Flexibilidad curricular","Permite adaptar la oferta educativa a los contextos, intereses y necesidades del estudiantado."],
+    ["Portabilidad de los aprendizajes","Facilita el reconocimiento de lo aprendido en distintos contextos, instituciones y modalidades."],
+    ["Retorno educativo","Garantiza oportunidades para que las y los estudiantes puedan reanudar y concluir su formación."],
+    ["Permanencia estudiantil","Genera condiciones para que las y los estudiantes continúen y concluyan su bachillerato con éxito."],
+    ["Mejora de la organización académica y de grupos","Favorece la planeación académica y la conformación óptima de grupos para mejorar los procesos de enseñanza-aprendizaje."],
+    ["Aprovechamiento de la infraestructura","Optimiza los espacios, recursos y tiempos disponibles para ampliar las oportunidades educativas."],
+    ["Gestión eficiente de la planta docente","Promueve la distribución y uso eficiente del talento docente para fortalecer la calidad educativa."]
+  ];
+  const ring = document.getElementById('criteriosRing');
+  criterios.forEach((c,i)=>{
+    const div = document.createElement('div');
+    div.className = 'criterio';
+    div.innerHTML = `<div class="n">${String(i+1).padStart(2,'0')}</div><h4>${c[0]}</h4><p>${c[1]}</p>`;
+    ring.appendChild(div);
+  });
+
+  // Nav
+  const links = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('main section');
+  function show(hash){
+    const id = (hash||'#inicio').replace('#','');
+    sections.forEach(s=>s.classList.toggle('active', s.id===id));
+    links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));show(a.getAttribute('href'));}));
+  window.addEventListener('hashchange',()=>show(location.hash));
+  if(location.hash) show(location.hash);
+
+  // Tabs (componentes)
+  document.querySelectorAll('#compTabs .tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('#compTabs .tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const t=btn.dataset.tab;
+      document.querySelectorAll('#componentes .tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===t));
+    });
+  });
+
+  // Tabs (mínimos)
+  document.querySelectorAll('[data-mtab]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-mtab]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const t=btn.dataset.mtab;
+      document.querySelectorAll('[data-mpanel]').forEach(p=>p.classList.toggle('active',p.dataset.mpanel===t));
+    });
+  });
+</script>
+</body>
+</html>
